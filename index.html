@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pembelian Sak Semen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .info-box {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+
+        .info-box h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            padding: 8px 0;
+            color: #34495e;
+            font-size: 15px;
+        }
+
+        .info-box li:before {
+            content: "✓ ";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .price-table {
+            margin-top: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #bdc3c7;
+        }
+
+        .price-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .price-table th {
+            background: #3498db;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .price-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .price-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        select {
+            cursor: pointer;
+            background: white;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232c3e50' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .selected-price {
+            margin-top: 10px;
+            padding: 12px;
+            background: #e8f4f8;
+            border-radius: 8px;
+            color: #2980b9;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .selected-price.show {
+            display: block;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .result-header {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-label {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .result-highlight {
+            background: rgba(231, 76, 60, 0.2);
+            border-left: 4px solid #e74c3c;
+        }
+
+        .result-success {
+            background: rgba(46, 204, 113, 0.2);
+            border-left: 4px solid #2ecc71;
+        }
+
+        .result-total {
+            background: white;
+            color: #2c3e50;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .result-total-label {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #7f8c8d;
+        }
+
+        .result-total-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            color: #856404;
+            font-size: 14px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            color: #155724;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ Sistem Pembelian Sak Semen</h1>
+        <p class="subtitle">Hitung total biaya pembelian dengan diskon otomatis</p>
+
+        <div class="info-box">
+            <h3>📋 Daftar Harga Semen Per Merk</h3>
+            <div class="price-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Merk Semen</th>
+                            <th>Harga per Sak</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🔵 Semen Gresik</td>
+                            <td><strong>Rp 50.000,-</strong></td>
+                        </tr>
+                        <tr>
+                            <td>🔴 Semen Padang</td>
+                            <td><strong>Rp 52.000,-</strong></td>
+                        </tr>
+                        <tr>
+                            <td>🟢 Semen Tiga Roda</td>
+                            <td><strong>Rp 48.000,-</strong></td>
+                        </tr>
+                        <tr>
+                            <td>🟡 Semen Holcim</td>
+                            <td><strong>Rp 55.000,-</strong></td>
+                        </tr>
+                        <tr>
+                            <td>🟠 Semen Baturaja</td>
+                            <td><strong>Rp 47.000,-</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul style="margin-top: 15px;">
+                <li>Biaya Pengiriman: <strong>Rp 5.000,-</strong> (untuk pembelian ≤ 10 sak)</li>
+                <li>Diskon 5% untuk pembelian <strong>> 10 Sak</strong></li>
+                <li>Pengiriman <strong>GRATIS</strong> untuk pembelian <strong>> 10 Sak</strong></li>
+            </ul>
+        </div>
+
+        <div class="input-group">
+            <label for="merkSemen">🏭 Pilih Merk Semen</label>
+            <div class="input-wrapper">
+                <select id="merkSemen" onchange="updateHarga()">
+                    <option value="">-- Pilih Merk Semen --</option>
+                    <option value="50000">Semen Gresik - Rp 50.000,-</option>
+                    <option value="52000">Semen Padang - Rp 52.000,-</option>
+                    <option value="48000">Semen Tiga Roda - Rp 48.000,-</option>
+                    <option value="55000">Semen Holcim - Rp 55.000,-</option>
+                    <option value="47000">Semen Baturaja - Rp 47.000,-</option>
+                </select>
+            </div>
+            <div class="selected-price" id="selectedPrice"></div>
+        </div>
+
+        <div class="input-group">
+            <label for="namaPembeli">👤 Nama Pembeli</label>
+            <div class="input-wrapper">
+                <input type="text" id="namaPembeli" placeholder="Masukkan nama pembeli">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="jumlahSak">📦 Jumlah Sak Semen</label>
+            <div class="input-wrapper">
+                <input type="text" id="jumlahSak" placeholder="Masukkan jumlah sak">
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="hitungPembelian()">Hitung Pembelian</button>
+            <button class="btn-secondary" onclick="resetForm()">Reset</button>
+        </div>
+
+        <div class="result-container" id="result">
+            <div class="result-header">🧾 Rincian Pembelian</div>
+            
+            <div class="result-item">
+                <span class="result-label">Merk Semen</span>
+                <span class="result-value" id="hasilMerk">-</span>
+            </div>
+
+            <div class="result-item">
+                <span class="result-label">Nama Pembeli</span>
+                <span class="result-value" id="hasilNama">-</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">Jumlah Sak</span>
+                <span class="result-value" id="hasilJumlah">-</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">Harga per Sak</span>
+                <span class="result-value" id="hasilHarga">-</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">Subtotal</span>
+                <span class="result-value" id="hasilSubtotal">-</span>
+            </div>
+            
+            <div class="result-item" id="itemDiskon">
+                <span class="result-label">Diskon (5%)</span>
+                <span class="result-value" id="hasilDiskon">-</span>
+            </div>
+            
+            <div class="result-item" id="itemPengiriman">
+                <span class="result-label">Biaya Pengiriman</span>
+                <span class="result-value" id="hasilPengiriman">-</span>
+            </div>
+            
+            <div class="result-total">
+                <div class="result-total-label">Total Biaya yang Harus Dibayar</div>
+                <div class="result-total-value" id="hasilTotal">Rp 0</div>
+            </div>
+            
+            <div class="warning" id="warningPengiriman" style="display: none;">
+                ⚠️ <strong>Perhatian:</strong> Pembelian ≤ 10 sak, biaya pengiriman sebesar Rp 5.000,- ditanggung pembeli!
+            </div>
+
+            <div class="success-message" id="successMessage" style="display: none;">
+                ✅ <strong>Selamat!</strong> Anda mendapatkan diskon 5% dan pengiriman GRATIS karena membeli lebih dari 10 sak!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateHarga() {
+            const merkSelect = document.getElementById('merkSemen');
+            const selectedPrice = document.getElementById('selectedPrice');
+            
+            if (merkSelect.value) {
+                const harga = parseInt(merkSelect.value);
+                const merkText = merkSelect.options[merkSelect.selectedIndex].text;
+                selectedPrice.textContent = `Harga dipilih: ${formatRupiah(harga)}`;
+                selectedPrice.classList.add('show');
+            } else {
+                selectedPrice.classList.remove('show');
+            }
+        }
+
+        function hitungPembelian() {
+            // Mengambil input
+            const merkSelect = document.getElementById('merkSemen');
+            const nama = document.getElementById('namaPembeli').value.trim();
+            const jumlahInput = document.getElementById('jumlahSak').value.trim();
+
+            // Validasi input merk
+            if (!merkSelect.value) {
+                alert('Mohon pilih merk semen terlebih dahulu!');
+                return;
+            }
+
+            // Validasi input nama
+            if (nama === '') {
+                alert('Mohon masukkan nama pembeli!');
+                return;
+            }
+
+            // Validasi input jumlah
+            const jumlah = parseFloat(jumlahInput);
+            if (isNaN(jumlah) || jumlah <= 0) {
+                alert('Mohon masukkan jumlah sak yang valid!');
+                return;
+            }
+
+            // Konstanta
+            const hargaPerSak = parseInt(merkSelect.value);
+            const merkText = merkSelect.options[merkSelect.selectedIndex].text.split(' - ')[0];
+            const biayaPengiriman = 5000;
+            
+            // Perhitungan
+            const subtotal = jumlah * hargaPerSak;
+            let diskon = 0;
+            let ongkir = 0;
+            let total = subtotal;
+
+            // Cek apakah dapat diskon dan gratis ongkir (lebih dari 10 sak)
+            if (jumlah > 10) {
+                diskon = subtotal * 0.05; // Diskon 5%
+                ongkir = 0; // Gratis pengiriman
+                total = subtotal - diskon;
+            } else {
+                // Pembelian <= 10 sak, kena biaya pengiriman
+                ongkir = biayaPengiriman;
+                total = subtotal + ongkir;
+            }
+
+            // Tampilkan hasil
+            document.getElementById('hasilMerk').textContent = merkText;
+            document.getElementById('hasilNama').textContent = nama;
+            document.getElementById('hasilJumlah').textContent = jumlah + ' Sak';
+            document.getElementById('hasilHarga').textContent = formatRupiah(hargaPerSak);
+            document.getElementById('hasilSubtotal').textContent = formatRupiah(subtotal);
+            
+            // Tampilkan diskon
+            const itemDiskon = document.getElementById('itemDiskon');
+            if (diskon > 0) {
+                document.getElementById('hasilDiskon').textContent = '- ' + formatRupiah(diskon);
+                itemDiskon.classList.add('result-success');
+            } else {
+                document.getElementById('hasilDiskon').textContent = 'Tidak ada';
+                itemDiskon.classList.remove('result-success');
+            }
+
+            // Tampilkan biaya pengiriman
+            const itemPengiriman = document.getElementById('itemPengiriman');
+            if (ongkir > 0) {
+                document.getElementById('hasilPengiriman').textContent = '+ ' + formatRupiah(ongkir);
+                itemPengiriman.classList.add('result-highlight');
+                itemPengiriman.classList.remove('result-success');
+            } else {
+                document.getElementById('hasilPengiriman').textContent = 'GRATIS 🎉';
+                itemPengiriman.classList.add('result-success');
+                itemPengiriman.classList.remove('result-highlight');
+            }
+
+            document.getElementById('hasilTotal').textContent = formatRupiah(total);
+
+            // Tampilkan pesan sesuai kondisi
+            const warningElement = document.getElementById('warningPengiriman');
+            const successElement = document.getElementById('successMessage');
+            
+            if (jumlah > 10) {
+                warningElement.style.display = 'none';
+                successElement.style.display = 'block';
+            } else {
+                warningElement.style.display = 'block';
+                successElement.style.display = 'none';
+            }
+
+            // Tampilkan container hasil
+            document.getElementById('result').classList.add('show');
+        }
+
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID') + ',-';
+        }
+
+        function resetForm() {
+            document.getElementById('merkSemen').value = '';
+            document.getElementById('namaPembeli').value = '';
+            document.getElementById('jumlahSak').value = '';
+            document.getElementById('selectedPrice').classList.remove('show');
+            document.getElementById('result').classList.remove('show');
+            
+            // Reset classes
+            document.getElementById('itemDiskon').classList.remove('result-success');
+            document.getElementById('itemPengiriman').classList.remove('result-highlight', 'result-success');
+        }
+
+        // Event listener untuk tombol Enter
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                hitungPembelian();
+            }
+        });
+    </script>
+</body>
+</html>

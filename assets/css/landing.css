@@ -1,0 +1,103 @@
+:root{--cuko:#2a1207;--cokelat:#8b3e05;--emas:#f0b44c;--daun:#2f6b3a;--kertas:#fffdf9;--garis:#eaded2;--redup:#7a6556}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Poppins,Arial,sans-serif;background:var(--kertas);color:var(--cuko);font-size:15px;line-height:1.7}
+a{color:var(--cokelat)}
+h2{font-size:28px;line-height:1.3;margin-bottom:14px}
+h3{font-size:18px;margin-bottom:14px}
+:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:28px;min-height:72px;padding:10px max(20px,calc((100% - 1120px)/2));background:var(--kertas);border-bottom:1px solid var(--garis)}
+.merek{display:flex;align-items:center;gap:10px;font:30px/1.2 Lobster,cursive;color:var(--cokelat);text-decoration:none;white-space:nowrap}
+.merek img{width:42px;height:42px;object-fit:cover;border-radius:10px}
+.tautan{display:flex;gap:26px;margin-left:auto}
+.tautan a{color:var(--cuko);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+.tautan a:hover{color:var(--cokelat);text-decoration:underline;text-underline-offset:6px}
+.akun{display:flex;gap:10px}
+
+.tombol{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 20px;border:1.5px solid transparent;border-radius:10px;font:600 14px Poppins,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.utama{background:var(--cokelat);color:#fff}
+.utama:hover{background:#6f3003}
+.garis{border-color:var(--cokelat);color:var(--cokelat);background:transparent}
+.garis:hover{background:#f8eee4}
+.emas{background:var(--emas);color:var(--cuko)}
+.emas:hover{background:#ffc766}
+.penuh{width:100%;min-height:48px;margin-top:6px}
+
+/* Foto: pempek di kiri, meja kayu kosong di kanan menjadi tempat teks */
+.pembuka{min-height:min(620px,calc(100vh - 72px));display:flex;align-items:center;justify-content:flex-end;padding:56px max(20px,calc((100% - 1120px)/2));color:#fff;background:linear-gradient(90deg,transparent 40%,rgba(30,12,3,.86) 66%),url('../image/pempek-bg.jpg') left center/cover}
+.pembuka-isi{width:min(440px,100%)}
+.pembuka h1{text-wrap:balance;font-size:clamp(30px,4vw,46px);line-height:1.18;margin-bottom:16px}
+.pembuka p{color:#f6e6d6;margin-bottom:26px}
+.pembuka-aksi{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.status{display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#62d67a}
+.status.tutup::before{background:#ff8a75}
+
+.bagian{max-width:1160px;margin:0 auto;padding:72px 20px}
+.tentang{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+.tentang p{font-size:18px;line-height:1.9;max-width:66ch}
+
+.operasional{background:var(--cuko);color:#fbeee0}
+.dua-kolom{display:grid;grid-template-columns:1.3fr 1fr;gap:64px}
+.jadwal{list-style:none}
+.jadwal li{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;border-bottom:1px solid #ffffff1f}
+.jadwal .libur{color:#b89c87}
+.jadwal .hari-ini{background:var(--emas);color:var(--cuko);font-weight:600;border-radius:8px;border-color:transparent}
+.jam-tunggal{font-size:22px;font-weight:600}
+.catatan{margin-top:16px;color:#e8cfb6}
+.kontak dt{font-weight:600;color:var(--emas);font-size:13px}
+.kontak dd{margin-bottom:16px;overflow-wrap:anywhere}
+.kontak dd a{color:inherit}
+
+.ulasan-kepala{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.ulasan-kepala h2{margin-bottom:4px}
+.bintang{color:#c97f0a;letter-spacing:2px}
+.bintang span{color:#dfd3c7}
+.daftar-ulasan{columns:3 280px;column-gap:20px}
+.ulasan{break-inside:avoid;margin-bottom:20px;padding:22px;border:1px solid var(--garis);border-radius:14px;background:#fff}
+.ulasan blockquote{margin:8px 0 16px;overflow-wrap:anywhere}
+.ulasan figcaption{font-size:13px;display:flex;justify-content:space-between;gap:10px}
+.ulasan time,.kosong,.rata{color:var(--redup)}
+.kosong{padding:36px;border:1.5px dashed var(--garis);border-radius:14px;text-align:center}
+
+.kaki{padding:28px 20px;text-align:center;font-size:13px;color:var(--redup);border-top:1px solid var(--garis)}
+
+dialog{position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 28px));max-height:calc(100vh - 28px);overflow:auto;border:0;border-radius:18px;padding:30px;background:#fff;color:var(--cuko);box-shadow:0 24px 70px #0005;z-index:20}
+dialog::backdrop{background:rgba(30,12,3,.62);backdrop-filter:blur(3px)}
+.tutup-dialog{position:absolute;top:10px;right:14px;border:0;background:none;font-size:28px;line-height:1;color:var(--redup);cursor:pointer}
+.dialog-merek{text-align:center;font:32px Lobster,cursive;color:var(--cokelat);margin-bottom:14px}
+.tab{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#f5ebe1;border-radius:12px;margin-bottom:20px}
+.tab button{border:0;border-radius:9px;padding:9px;background:none;font:600 14px Poppins,sans-serif;color:var(--redup);cursor:pointer}
+.tab button[aria-pressed=true]{background:#fff;color:var(--cokelat);box-shadow:0 1px 4px #0002}
+dialog label{display:block;font-weight:600;font-size:13px;margin-bottom:14px}
+dialog input{display:block;width:100%;height:46px;margin-top:5px;padding:0 14px;border:1px solid #ddd0c4;border-radius:10px;font:400 14px Poppins,sans-serif;color:var(--cuko)}
+.sandi{display:block;position:relative}
+.sandi input{padding-right:112px}
+.lihat{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--cokelat);font:600 12px Poppins,sans-serif;cursor:pointer}
+.pesan{padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px}
+.salah{background:#fbe8e5;color:#a32618}
+.sukses{background:#e8f5e9;color:#24692f}
+
+@media(max-width:940px){
+    .nav{flex-wrap:wrap;gap:6px 12px}
+    .akun{margin-left:auto}
+    .tautan{order:3;width:100%;margin:0;gap:20px;overflow-x:auto}
+    html{scroll-padding-top:118px}
+}
+@media(max-width:760px){
+    .pembuka{display:block;padding:0;background:var(--cuko);min-height:0}
+    .pembuka::before{content:"";display:block;aspect-ratio:4/3;background:url('../image/pempek-bg.jpg') 12% center/cover}
+    .pembuka-isi{width:auto;padding:28px 20px 38px}
+    .bagian{padding:48px 20px}
+    .tentang,.dua-kolom{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:480px){
+    .tautan{gap:8px;justify-content:space-between}
+    .tautan a{font-size:12px}
+    .merek{font-size:23px}
+    .merek img{width:34px;height:34px}
+    .akun .tombol{padding:6px 12px;min-height:36px;font-size:13px}
+    dialog{padding:24px 20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
